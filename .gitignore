@@ -1,0 +1,8 @@
+models/
+logs/
+work/
+state.json
+config.json
+.do_baseline
+.lock
+.DS_Store

@@ -1,0 +1,8 @@
+{
+  "_설명": "이 파일을 config.json 으로 복사한 뒤 output_dir 을 본인 경로로 바꾸세요. (setup.sh 가 자동으로 만들어 줍니다)",
+  "output_dir": "~/노트를/저장할/폴더  (Obsidian 볼트든, 그냥 폴더든 상관없음)",
+  "lang": "ko",
+  "stability_seconds": 120,
+  "min_duration_sec": 15,
+  "whisper_threads": "8"
+}
