@@ -30,7 +30,22 @@ Claude Code를 설치하고( [docs.claude.com/claude-code](https://docs.claude.c
 
 ---
 
-## 🚀 설치 (5분)
+## 🚀 설치
+
+### 방법 A. Claude Code에게 맡기기 (추천)
+
+터미널이 낯설거나, 설치 중 뭔가 막힐까 걱정되면 이 방법이 훨씬 편합니다.
+**Claude Code**를 열고 아래 문장을 그대로 붙여넣으세요.
+
+> 이 저장소를 클론해서 설치해줘: https://github.com/LuckyKim-recatch/voicememo-sync
+> `setup.sh`를 실행하면서 중간에 나오는 안내(전체 디스크 접근 권한, claude 로그인 등)를 같이 확인해주고,
+> 오류가 나면 원인을 찾아서 고쳐줘. 설치 후엔 테스트 녹음 하나로 실제 동작까지 확인해줘.
+
+Claude Code는 스크립트를 실행하면서 나오는 메시지를 실시간으로 읽고, 막히는 부분(권한 설정 타이밍, brew 경로 차이, claude 로그인 누락 등)을 그때그때 진단해서 고쳐줍니다. 이 저장소도 실제로 이런 방식(클로드코드와 대화하며 문제를 하나씩 해결)으로 만들어졌습니다.
+
+> Claude Code가 없다면 [docs.claude.com/claude-code](https://docs.claude.com/claude-code)에서 먼저 설치하세요.
+
+### 방법 B. 직접 실행
 
 ```bash
 git clone https://github.com/LuckyKim-recatch/voicememo-sync.git
@@ -77,13 +92,15 @@ bash setup.sh
 ## 🛠️ 사용법
 
 ```bash
+# (아래 명령은 클론한 저장소 폴더 안에서 실행한다고 가정합니다. cd voicememo-sync 먼저 하세요)
+
 # 실시간 로그 보기
-tail -f ~/VoiceMemoSync/logs/run.log
+tail -f logs/run.log
 
 # 과거(이미 녹음된) 것 처리하기 — 자동화는 '새 녹음'만 처리하므로
-python3 ~/VoiceMemoSync/backfill.py list           # 최근 녹음 목록
-python3 ~/VoiceMemoSync/backfill.py 20260814        # 특정 날짜 전부
-python3 ~/VoiceMemoSync/backfill.py recent 3        # 최근 3개
+python3 backfill.py list           # 최근 녹음 목록
+python3 backfill.py 20260814        # 특정 날짜 전부
+python3 backfill.py recent 3        # 최근 3개
 #  ※ backfill은 터미널에서 직접 실행 → '터미널 앱'에도 전체 디스크 접근 권한이 있어야 합니다.
 
 # 자동화 끄기 / 켜기
