@@ -208,9 +208,12 @@ STT라서 오탈자·띄어쓰기 오류·문장 끊김·중복이 있을 수 �
 """
 
 def summarize(transcript):
+    """텍스트 요약만 하는 순수 프롬프트라 도구(tool) 사용이 필요 없음.
+    권한 우회(bypassPermissions) 없이 기본 권한 모드로 호출 — 혹시라도
+    모델이 도구 호출을 시도하면 차단되는 게 안전하다."""
     prompt = PROMPT_TEMPLATE.format(transcript=transcript)
     r = subprocess.run(
-        [CLAUDE, "-p", "--permission-mode", "bypassPermissions"],
+        [CLAUDE, "-p"],
         input=prompt, capture_output=True, text=True,
     )
     if r.returncode != 0:
